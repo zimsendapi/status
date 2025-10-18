@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  zimsend-status:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${API_URL:-http://localhost:5040}
+    ports:
+      - "3001:80"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.status.rule=Host(`status.zimsend.com`)"
+      - "traefik.http.routers.status.tls=true"
+      - "traefik.http.routers.status.tls.certresolver=letsencrypt"
+    networks:
+      - zimsend-network
+
+networks:
+  zimsend-network:
+    external: true
