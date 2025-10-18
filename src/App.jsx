@@ -50,7 +50,7 @@ const StatusPage = () => {
       date.setDate(date.getDate() - i);
       // 99.9% opérationnel, 0.1% dégradé
       const status = Math.random() > 0.999 ? 'degraded' : 'operational';
-      days.push({ date, status });
+      days.push({ date: date.toISOString(), status });
     }
     setUptimeData(days);
   };
@@ -198,7 +198,8 @@ const StatusPage = () => {
   };
 
   const formatUptimeDate = (date) => {
-    return date.toLocaleDateString('fr-FR', { month: 'short', day: 'numeric' });
+    const dateObj = typeof date === 'string' ? new Date(date) : date;
+    return dateObj.toLocaleDateString('fr-FR', { month: 'short', day: 'numeric' });
   };
 
   return (
